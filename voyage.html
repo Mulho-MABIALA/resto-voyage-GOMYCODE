@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GOMYCODE- Agence de Voyages</title>
+  <link rel="icon" type="image/x-icon" href="./logo2.jpg">
+  <!-- Bootstrap CSS pour les composants et le design responsive -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons pour les icônes -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+  <!-- Google Fonts pour une typographie moderne -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* === STYLES GÉNÉRAUX === */
+    body {
+      font-family: 'Poppins', sans-serif; /* Police moderne et lisible */
+    }
+
+    /* === SECTION HERO (BANNIÈRE PRINCIPALE) === */
+    .hero-section {
+      min-height: 70vh; /* Hauteur minimale pour occuper 70% de l'écran */
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://static.vecteezy.com/ti/vecteur-libre/p1/9328817-voyage-en-avion-sur-un-avion-autour-du-monde-passager-avion-et-planete-terre-sur-un-fond-bleu-degrade-affiche-de-voyage-copie-espace-illustrationle-vectoriel.jpg') no-repeat center center;
+      background-size: cover; /* L'image couvre toute la zone */
+      background-position: center; /* Centre l'image */
+      display: flex;
+      align-items: center; /* Centre le contenu verticalement */
+    }
+
+    /* === STYLES DES CARTES === */
+    .card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animation fluide au survol */
+      border: none; /* Supprime les bordures par défaut */
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Ombre légère */
+      overflow: hidden; /* Cache les éléments qui dépassent */
+    }
+    
+    /* Effet de survol sur les cartes */
+    .card:hover {
+      transform: translateY(-5px); /* Élève la carte de 5px */
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15); /* Ombre plus prononcée */
+    }
+
+    /* === TITRES DE SECTION === */
+    .section-title {
+      position: relative;
+      margin-bottom: 3rem;
+    }
+    
+    /* Ligne décorative sous les titres */
+    .section-title::after {
+      content: '';
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(45deg, #007bff, #0056b3); /* Dégradé bleu */
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%); /* Centre la ligne */
+    }
+
+    /* === CARTES DE STATISTIQUES === */
+    .stat-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Dégradé violet-bleu */
+      color: white;
+      border-radius: 15px; /* Coins arrondis */
+    }
+
+    /* === CARTES DE TÉMOIGNAGES === */
+    .testimonial-card {
+      background: #f8f9fa; /* Fond gris clair */
+      border-left: 4px solid #007bff; /* Bordure bleue à gauche */
+    }
+
+    /* === BOUTONS PERSONNALISÉS === */
+    .btn-custom {
+      background: linear-gradient(45deg, #007bff, #0056b3); /* Dégradé bleu */
+      border: none;
+      border-radius: 25px; /* Bouton très arrondi */
+      padding: 12px 30px;
+      font-weight: 500;
+    }
+
+    /* === ICÔNES DE SERVICES === */
+    .service-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%; /* Forme circulaire */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem; /* Centre l'icône et ajoute un espacement */
+    }
+
+    /* === STYLES DU CARROUSEL === */
+    .carousel-item img {
+      height: 400px; /* Hauteur fixe pour toutes les images */
+      object-fit: cover; /* L'image garde ses proportions */
+      border-radius: 15px; /* Coins arrondis */
+    }
+    
+    /* Overlay sombre sur les images du carrousel */
+    .carousel-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.7) 100%);
+      border-radius: 15px;
+    }
+    
+    /* Contenu texte du carrousel */
+    .carousel-content {
+      position: absolute;
+      bottom: 30px;
+      left: 30px;
+      right: 30px;
+      color: white;
+      z-index: 2; /* Au-dessus de l'overlay */
+    }
+
+    /* === STYLES DES CARTES DE DESTINATION === */
+    .destination-card {
+      border-radius: 15px; /* Coins arrondis */
+      overflow: hidden;
+      transition: all 0.3s ease; /* Animation fluide */
+    }
+    
+    .destination-card:hover {
+      transform: translateY(-10px) scale(1.02); /* Élévation et léger agrandissement */
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+    
+    /* Images des cartes de destination */
+    .destination-card img {
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    
+    /* Zoom sur l'image au survol */
+    .destination-card:hover img {
+      transform: scale(1.1);
+    }
+    
+    /* Badge sur les cartes */
+    .destination-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      z-index: 3;
+    }
+
+    /* === RESPONSIVE (ADAPTATION MOBILE) === */
+    @media (max-width: 768px) {
+      .carousel-item img {
+        height: 300px; /* Réduction de hauteur sur mobile */
+      }
+      
+      .carousel-content {
+        bottom: 15px;
+        left: 15px;
+        right: 15px;
+      }
+      
+      .destination-card {
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- la partie navbar-->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+    <div class="container">
+      <!-- Logo de l'agence -->
+      <a class="navbar-brand fw-bold fs-3 text-primary" href="#">
+        <i class="bi bi-airplane"></i>GOMYCODE
+      </a>
+      
+      <!-- Bouton menu mobile (hamburger) -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <!-- Menu de navigation -->
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link fw-500 px-3" href="#accueil">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link fw-500 px-3" href="#destinations">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link fw-500 px-3" href="#circuits">Circuits</a></li>
+          <li class="nav-item"><a class="nav-link fw-500 px-3" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link fw-500 px-3" href="#contact">Contact</a></li>
+          <!-- Bouton d'action principal -->
+          <li class="nav-item"><a class="btn btn-custom text-white ms-2" href="#contact">Réserver maintenant</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section id="accueil" class="hero-section text-white text-center">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <!-- Titre principal accrocheur -->
+          <h1 class="display-2 fw-bold mb-4 animate__animated animate__fadeInUp">
+            Explorez l'Afrique avec <span class="text-warning">GOMYCODE</span>
+          </h1>
+          <!-- Sous-titre descriptif -->
+          <p class="lead fs-4 mb-5">
+            Découvrez la beauté sauvage et authentique du continent africain. Créez des souvenirs qui dureront toute une vie.
+          </p>
+          <!-- Boutons d'action -->
+          <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+            <a href="#destinations" class="btn btn-warning btn-lg px-5 py-3 fw-semibold">
+              <i class="bi bi-compass me-2"></i>Découvrir nos destinations
+            </a>
+            <a href="#circuits" class="btn btn-outline-light btn-lg px-5 py-3 fw-semibold">
+              <i class="bi bi-play-circle me-2"></i>Voir nos circuits
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--La partie des statistiqueq-->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Carte statistique : Clients satisfaits -->
+        <div class="col-md-3 col-sm-6">
+          <div class="stat-card p-4 text-center">
+            <i class="bi bi-people fs-1 mb-3"></i>
+            <h3 class="fw-bold">15,000+</h3>
+            <p class="mb-0">Clients satisfaits</p>
+          </div>
+        </div>
+        
+        <!-- Carte statistique : Destinations -->
+        <div class="col-md-3 col-sm-6">
+          <div class="stat-card p-4 text-center">
+            <i class="bi bi-geo-alt fs-1 mb-3"></i>
+            <h3 class="fw-bold">25+</h3>
+            <p class="mb-0">Pays africains</p>
+          </div>
+        </div>
+        
+        <!-- Carte statistique : Note moyenne -->
+        <div class="col-md-3 col-sm-6">
+          <div class="stat-card p-4 text-center">
+            <i class="bi bi-star fs-1 mb-3"></i>
+            <h3 class="fw-bold">4.9/5</h3>
+            <p class="mb-0">Note moyenne</p>
+          </div>
+        </div>
+        
+        <!-- Carte statistique : Expérience -->
+        <div class="col-md-3 col-sm-6">
+          <div class="stat-card p-4 text-center">
+            <i class="bi bi-award fs-1 mb-3"></i>
+            <h3 class="fw-bold">10+</h3>
+            <p class="mb-0">Années d'expérience</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- partie destination-->
+  <section id="destinations" class="py-5">
+    <div class="container">
+      <!-- Titre de la section -->
+      <h2 class="text-center section-title fw-bold display-5">Nos Destinations Africaines</h2>
+      <p class="text-center text-muted mb-5 fs-5">Découvrez la magie de l'Afrique à travers nos destinations exceptionnelles</p>
+      
+      <!-- ========== CARROUSEL DES DESTINATIONS PHARES ========== -->
+      <div id="destinationsCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+        <!-- Indicateurs de slides (points en bas du carrousel) -->
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#destinationsCarousel" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#destinationsCarousel" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#destinationsCarousel" data-bs-slide-to="2"></button>
+        </div>
+        
+        <!-- Contenu des slides -->
+        <div class="carousel-inner">
+          <!-- Slide 1 : Marrakech -->
+          <div class="carousel-item active">
+            <div class="position-relative">
+              <img src="https://afrique-diplomatique.com/wp-content/uploads/2024/05/Maroc-1.jpg" class="d-block w-100" alt="Marrakech">
+              <!-- Overlay sombre pour améliorer la lisibilité du texte -->
+              <div class="carousel-overlay"></div>
+              <!-- Contenu textuel du slide -->
+              <div class="carousel-content">
+                <h3 class="fw-bold mb-3">Marrakech, Maroc</h3>
+                <p class="mb-4">La perle rouge du Maroc avec ses souks colorés, ses palais somptueux et l'hospitalité berbère légendaire.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <span class="fs-4 fw-bold">À partir de 599.000fcfa</span>
+                    <small class="d-block">5 jours / 4 nuits</small>
+                  </div>
+                  <a href="#" class="btn btn-warning btn-lg">Découvrir</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Slide 2 : Le Caire -->
+          <div class="carousel-item">
+            <div class="position-relative">
+              <img src="https://img-4.linternaute.com/WTvfQ_8j8ac4jshG1vBidctBwc8=/660x366/smart/305a4e87618243c49c4e2f17f3b390a7/ccmcms-linternaute/18061072.jpg" class="d-block w-100" alt="Le Caire">
+              <div class="carousel-overlay"></div>
+              <div class="carousel-content">
+                <h3 class="fw-bold mb-3">Le Caire, Égypte</h3>
+                <p class="mb-4">Berceau de la civilisation pharaonique, découvrez les pyramides de Gizeh et les trésors du Nil.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <span class="fs-4 fw-bold">À partir de 799.000fcfa</span>
+                    <small class="d-block">7 jours / 6 nuits</small>
+                  </div>
+                  <a href="#" class="btn btn-warning btn-lg">Découvrir</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Slide 3 : Le Cap -->
+          <div class="carousel-item">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1580060839134-75a5edca2e99?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80" class="d-block w-100" alt="Le Cap">
+              <div class="carousel-overlay"></div>
+              <div class="carousel-content">
+                <h3 class="fw-bold mb-3">Le Cap, Afrique du Sud</h3>
+                <p class="mb-4">Entre océan et montagne, découvrez la cité mère avec ses vignobles et sa biodiversité unique.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <span class="fs-4 fw-bold">À partir de 1299000FCFA</span>
+                    <small class="d-block">8 jours / 7 nuits</small>
+                  </div>
+                  <a href="#" class="btn btn-warning btn-lg">Découvrir</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Contrôles du carrousel (flèches précédent/suivant) -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#destinationsCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#destinationsCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+
+      <!--la partie des grilles de destination-->
+      <div class="row g-4">
+        <!-- Destination 1 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card destination-card h-100">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="card-img-top" alt="Zanzibar">
+              <!-- Badge "Populaire" -->
+              <div class="destination-badge">
+                <span class="badge bg-warning text-dark px-3 py-2">Populaire</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <!-- En-tête de la carte avec nom et note -->
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5 class="card-title fw-bold">Zanzibar, Tanzanie</h5>
+                <div class="text-warning">
+                  <i class="bi bi-star-fill"></i>
+                  <small class="text-muted">4.8</small>
+                </div>
+              </div>
+              <!-- Description de la destination -->
+              <p class="card-text text-muted">L'île aux épices avec ses plages de sable blanc, ses eaux turquoise et son riche patrimoine swahili.</p>
+              <!-- Prix et bouton d'action -->
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <span class="text-primary fw-bold fs-5">À partir de 899.000 fcfa</span>
+                  <small class="text-muted d-block">6 jours / 5 nuits</small>
+                </div>
+                <a href="#" class="btn btn-outline-primary">En savoir plus</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destination 2 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card destination-card h-100">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="card-img-top" alt="Serengeti">
+              <div class="destination-badge">
+                <span class="badge bg-success text-white px-3 py-2">Safari</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5 class="card-title fw-bold">Serengeti, Tanzanie</h5>
+                <div class="text-warning">
+                  <i class="bi bi-star-fill"></i>
+                  <small class="text-muted">4.9</small>
+                </div>
+              </div>
+              <p class="card-text text-muted">Le royaume des safaris avec la grande migration et les Big Five dans leur habitat naturel.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <span class="text-primary fw-bold fs-5">À partir de 159900 fcfa</span>
+                  <small class="text-muted d-block">7 jours / 6 nuits</small>
+                </div>
+                <a href="#" class="btn btn-outline-primary">En savoir plus</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destination 3 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card destination-card h-100">
+            <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="card-img-top" alt="Victoria Falls">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5 class="card-title fw-bold">Victoria Falls, Zambie</h5>
+                <div class="text-warning">
+                  <i class="bi bi-star-fill"></i>
+                  <small class="text-muted">4.7</small>
+                </div>
+              </div>
+              <p class="card-text text-muted">Les chutes Victoria, merveille naturelle du monde, offrent un spectacle grandiose et inoubliable.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <span class="text-primary fw-bold fs-5">À partir de 119900 fcfa</span>
+                  <small class="text-muted d-block">5 jours / 4 nuits</small>
+                </div>
+                <a href="#" class="btn btn-outline-primary">En savoir plus</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destination 4 : Madagascar -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card destination-card h-100">
+            <img src="https://media.istockphoto.com/id/468053398/fr/photo/boabab-alley-coucher-du-soleil.jpg?s=612x612&w=0&k=20&c=egjo17wh27CK7KicUF8xPGNQYZFA5cVmyy1a8xZKKIk=" class="card-img-top" alt="Madagascar">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5 class="card-title fw-bold">Madagascar</h5>
+                <div class="text-warning">
+                  <i class="bi bi-star-fill"></i>
+                  <small class="text-muted">4.6</small>
+                </div>
+              </div>
+              <p class="card-text text-muted">L'île continent avec sa faune unique, ses baobabs majestueux et ses paysages d'une diversité incroyable.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <span class="text-primary fw-bold fs-5">À partir de 139900 fcfa</span>
+                  <small class="text-muted d-block">10 jours / 9 nuits</small>
+                </div>
+                <a href="#" class="btn btn-outline-primary">En savoir plus</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destination 5 : Dakar -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card destination-card h-100">
+            <img src="https://cdn.seneguide.com/images/cache/image_960/images/cms/18/place-independance-dakar.jpg" class="card-img-top" alt="Dakar">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5 class="card-title fw-bold">Dakar, Sénégal</h5>
+                <div class="text-warning">
+                  <i class="bi bi-star-fill"></i>
+                  <small class="text-muted">4.5</small>
+                </div>
+              </div>
+              <p class="card-text text-muted">La capitale de la Teranga avec ses marchés colorés, sa musique envoûtante et l'île de Gorée chargée d'histoire.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <span class="text-primary fw-bold fs-5">À partir de 699000 fcfa</span>
+                  <small class="text-muted d-block">4 jours / 3 nuits</small>
+                </div>
+                <a href="#" class="btn btn-outline-primary">En savoir plus</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destination 6 : Kruger -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card destination-card h-100">
+            <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="card-img-top" alt="Kruger">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5 class="card-title fw-bold">Parc Kruger, Afrique du Sud</h5>
+                <div class="text-warning">
+                  <i class="bi bi-star-fill"></i>
+                  <small class="text-muted">4.8</small>
+                </div>
+              </div>
+              <p class="card-text text-muted">L'un des plus grands parcs nationaux d'Afrique, sanctuaire des Big Five et paradis des amateurs de safari.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <span class="text-primary fw-bold fs-5">À partir de 109900 fcfa</span>
+                  <small class="text-muted d-block">6 jours / 5 nuits</small>
+                </div>
+                <a href="#" class="btn btn-outline-primary">En savoir plus</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bouton pour voir toutes les destinations -->
+      <div class="text-center mt-5">
+        <a href="#" class="btn btn-primary btn-lg px-5">Voir toutes les destinations africaines</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CIRCUITS ORGANISÉS AFRICAINS-->
+  <section id="circuits" class="py-5 bg-light">
+    <div class="container">
+      <!-- Titre de la section circuits -->
+      <h2 class="text-center section-title fw-bold display-5">Nos Circuits Africains</h2>
+      <p class="text-center text-muted mb-5 fs-5">Des circuits soigneusement conçus pour explorer l'Afrique authentique</p>
+      
+      <!-- Accordéon pour présenter les circuits de manière interactive -->
+      <div class="accordion" id="toursAccordion">
+        <!-- Circuit 1 : Afrique de l'Est -->
+        <div class="accordion-item mb-3 border-0 shadow-sm">
+          <h2 class="accordion-header">
+            <button class="accordion-button fw-semibold fs-5" type="button" data-bs-toggle="collapse" data-bs-target="#tour1">
+              <i class="bi bi-geo-alt-fill text-primary me-3"></i>
+              Circuit Grand Safari d'Afrique de l'Est - 12 jours
+              <span class="badge bg-success ms-auto me-3">Best-seller</span>
+            </button>
+          </h2>
+          <div id="tour1" class="accordion-collapse collapse show" data-bs-parent="#toursAccordion">
+            <div class="accordion-body">
+              <div class="row">
+                <div class="col-lg-8">
+                  <p class="mb-3"><strong>Itinéraire :</strong> Nairobi → Serengeti → Ngorongoro → Masai Mara</p>
+                  <p class="mb-3">Vivez l'expérience ultime du safari africain avec la grande migration, les Big Five et la rencontre avec les peuples Masaï dans leur environnement naturel.</p>
+                  <ul class="list-unstyled">
+                    <li><i class="bi bi-check-circle text-success me-2"></i>Lodges de luxe en pleine savane</li>
+                    <li><i class="bi bi-check-circle text-success me-2"></i>Guides rangers expérimentés</li>
+                    <li><i class="bi bi-check-circle text-success me-2"></i>Véhicules 4x4 tout terrain</li>
+                    <li><i class="bi bi-check-circle text-success me-2"></i>Vols internes inclus</li>
+                  </ul>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                  <div class="fs-3 fw-bold text-primary mb-2">255599 fcfa</div>
+                  <p class="text-muted mb-3">par personne</p>
+                  <a href="#" class="btn btn-primary btn-lg">Réserver maintenant</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Circuit 2 : Afrique du Nord -->
+        <div class="accordion-item mb-3 border-0 shadow-sm">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed fw-semibold fs-5" type="button" data-bs-toggle="collapse" data-bs-target="#tour2">
+              <i class="bi bi-geo-alt-fill text-primary me-3"></i>
+              Circuit Impérial Maghreb - 10 jours
+              <span class="badge bg-info ms-auto me-3">Culture</span>
+            </button>
+          </h2>
+          <div id="tour2" class="accordion-collapse collapse" data-bs-parent="#toursAccordion">
+            <div class="accordion-body">
+              <div class="row">
+                <div class="col-lg-8">
+                  <p class="mb-3"><strong>Itinéraire :</strong> Marrakech → Fès → Chefchaouen → Casablanca</p>
+                  <p class="mb-3">Plongez dans l'histoire millénaire du Maroc, entre médinas impériales, souks parfumés et architecture islamique exceptionnelle.</p>
+                  <ul class="list-unstyled">
+                    <li><i class="bi bi-check-circle text-success me-2"></i>Riads authentiques en médina</li>
+                    <li><i class="bi bi-check-circle text-success me-2"></i>Guides locaux historiens</li>
+                    <li><i class="bi bi-check-circle text-success me-2"></i>Cours de cuisine marocaine</li>
+                    <li><i class="bi bi-check-circle text-success me-2"></i>Spectacles traditionnels</li>
+                  </ul>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                  <div class="fs-3 fw-bold text-primary mb-2">188899 fcfa</div>
+                  <p class="text-muted mb-3">par personne</p>
+                  <a href="#" class="btn btn-primary btn-lg">Réserver maintenant</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Circuit 3 : Afrique Australe -->
+        <div class="accordion-item mb-3 border-0 shadow-sm">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed fw-semibold fs-5" type="button" data-bs-toggle="collapse" data-bs-target="#tour3">
+              <i class="bi bi-geo-alt-fill text-primary me-3"></i>
+              Circuit Découverte Afrique Australe - 15 jours
+            </button>
+          </h2>
+          <div id="tour3" class="accordion-collapse collapse" data-bs-parent="#toursAccordion">
+            <div class="accordion-body">
+              <div class="row">
+                <div class="col-lg-8">
+                  <p class="mb-3"><strong>Itinéraire :</strong> Le Cap → Johannesburg → Parc Kruger → Victoria Falls → Désert du Kalahari</p>
+                  <p class="mb-3">Un voyage extraordinaire à travers l'Afrique Australe, des vignobles du Cap aux rugissements de Victoria Falls.</p>
+                  <ul class="list-unstyled">
+                    <li><i class="bi bi-check-circle text-success me-2"></i>Safari Big Five au Kruger</li>
+                    <li><i class="bi bi-check-circle text-success me-2"></i>Dégustation de vins au Cap</li>
+                    <li><i class="bi bi-check-circle text-success me-2"></i>Croisière sur le Zambèze</li>
+                    <li><i class="bi bi-check-circle text-success me-2"></i>Rencontre avec les Bushmen</li>
+                  </ul>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                  <div class="fs-3 fw-bold text-primary mb-2">322299 fcfa</div>
+                  <p class="text-muted mb-3">par personne</p>
+                  <a href="#" class="btn btn-primary btn-lg">Réserver maintenant</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- les services proposés par l'agence -->
+  <section id="services" class="py-5">
+    <div class="container">
+      <!-- Titre de la section services -->
+      <h2 class="text-center section-title fw-bold display-5">Nos Services</h2>
+      <p class="text-center text-muted mb-5 fs-5">Un accompagnement complet pour votre voyage en Afrique</p>
+      
+      <!-- Grille des services en 4 colonnes -->
+      <div class="row g-4">
+        <!-- Service 1 -->
+        <div class="col-lg-3 col-md-6 text-center">
+          <div class="service-icon">
+            <i class="bi bi-airplane text-white fs-1"></i>
+          </div>
+          <h5 class="fw-bold">Vols & Hébergements</h5>
+          <p class="text-muted">Réservation de vols directs et sélection d'hébergements authentiques adaptés à l'Afrique.</p>
+        </div>
+        
+        <!-- Service 2-->
+        <div class="col-lg-3 col-md-6 text-center">
+          <div class="service-icon">
+            <i class="bi bi-person-badge text-white fs-1"></i>
+          </div>
+          <h5 class="fw-bold">Guides Rangers</h5>
+          <p class="text-muted">Guides locaux experts en faune africaine et culture locale pour une expérience immersive.</p>
+        </div>
+        
+        <!-- Service 3 -->
+        <div class="col-lg-3 col-md-6 text-center">
+          <div class="service-icon">
+            <i class="bi bi-shield-check text-white fs-1"></i>
+          </div>
+          <h5 class="fw-bold">Assurance Safari</h5>
+          <p class="text-muted">Assurances spécialisées pour les voyages en Afrique incluant évacuation sanitaire.</p>
+        </div>
+        
+        <!-- Service -->
+        <div class="col-lg-3 col-md-6 text-center">
+          <div class="service-icon">
+            <i class="bi bi-headset text-white fs-1"></i>
+          </div>
+          <h5 class="fw-bold">Support Terrain</h5>
+          <p class="text-muted">Assistance locale 24h/24 avec équipes sur place dans chaque destination africaine.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- partie témoignage des clients -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <!-- Titre de la section témoignages -->
+      <h2 class="text-center section-title fw-bold display-5">Témoignages de nos Aventuriers</h2>
+      <p class="text-center text-muted mb-5 fs-5">Ils ont vécu l'Afrique avec nous, découvrez leurs expériences</p>
+      
+      <!-- Grille des témoignages en 3 colonnes -->
+      <div class="row g-4">
+        <!-- Témoignage 1 -->
+        <div class="col-lg-4">
+          <div class="testimonial-card p-4 h-100">
+            <!-- Étoiles de notation -->
+            <div class="text-warning mb-3">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+            </div>
+            <!-- Commentaire client -->
+            <p class="mb-3">"Safari inoubliable au Serengeti ! Voir les lions de près et assister à la migration des gnous était magique. Guide exceptionnel."</p>
+            <!-- Informations du client -->
+            <div class="d-flex align-items-center">
+              <div class="avatar bg-primary text-white rounded-circle me-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                <strong>AD</strong>
+              </div>
+              <div>
+                <strong>AWA DIARRA</strong>
+                <small class="d-block text-muted">Safari Tanzanie</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Témoignage 2 -->
+        <div class="col-lg-4">
+          <div class="testimonial-card p-4 h-100">
+            <div class="text-warning mb-3">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+            </div>
+            <p class="mb-3">"Marrakech nous a éblouis ! L'organisation parfaite, le riad somptueux et la découverte des souks avec notre guide local."</p>
+            <div class="d-flex align-items-center">
+              <div class="avatar bg-success text-white rounded-circle me-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                <strong>HD</strong>
+              </div>
+              <div>
+                <strong>Hassan DIOP</strong>
+                <small class="d-block text-muted">Circuit Maroc</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Témoignage 3 -->
+        <div class="col-lg-4">
+          <div class="testimonial-card p-4 h-100">
+            <div class="text-warning mb-3">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+            </div>
+            <p class="mb-3">"Le Cap nous a conquis ! Entre vignobles, montagne de la Table et rencontres locales. Une expérience authentique."</p>
+            <div class="d-flex align-items-center">
+              <div class="avatar bg-info text-white rounded-circle me-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                <strong>MM</strong>
+              </div>
+              <div>
+                <strong>Mulho-MABAIALA</strong>
+                <small class="d-block text-muted">Afrique du Sud</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- partie offre spécial  -->
+  <section class="py-5">
+    <div class="container">
+      <!-- Titre de la section offres -->
+      <h2 class="text-center section-title fw-bold display-5">Offres Spéciales Afrique</h2>
+      <p class="text-center text-muted mb-5 fs-5">Profitez de nos promotions exceptionnelles pour l'Afrique</p>
+      
+      <!-- Grille des offres en 2 colonnes -->
+      <div class="row g-4">
+        <!-- Offre 1  -->
+        <div class="col-lg-6">
+          <div class="card bg-primary text-white h-100">
+            <div class="card-body p-5">
+              <!-- En-tête de l'offre avec badge de réduction -->
+              <div class="d-flex justify-content-between align-items-start mb-4">
+                <div>
+                  <h3 class="fw-bold">Safari Early Bird</h3>
+                  <p class="mb-0">Réservez 4 mois à l'avance</p>
+                </div>
+                <span class="badge bg-warning text-dark fs-4 px-3 py-2">-25%</span>
+              </div>
+              <!-- Description de l'offre -->
+              <p class="mb-4">Réservez votre safari africain 4 mois à l'avance et économisez jusqu'à 25% sur nos circuits premium.</p>
+              <!-- Bouton d'action -->
+              <a href="#contact" class="btn btn-warning btn-lg">Profiter de l'offre</a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Offre 2  -->
+        <div class="col-lg-6">
+          <div class="card bg-success text-white h-100">
+            <div class="card-body p-5">
+              <div class="d-flex justify-content-between align-items-start mb-4">
+                <div>
+                  <h3 class="fw-bold">Famille Safari</h3>
+                  <p class="mb-0">Enfants de -12 ans</p>
+                </div>
+                <span class="badge bg-warning text-dark fs-4 px-3 py-2">-50%</span>
+              </div>
+              <p class="mb-4">Les enfants de moins de 12 ans voyagent à -50% sur nos safaris familiaux spécialement adaptés.</p>
+              <a href="#contact" class="btn btn-warning btn-lg">Demander un devis famille</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--newsletter -->
+  <section class="py-5 bg-dark text-white">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Texte d'accroche pour la newsletter -->
+        <div class="col-lg-6">
+          <h3 class="fw-bold mb-3">Restez informé de l'actualité africaine</h3>
+          <p class="mb-0">Recevez nos conseils de voyage, nos nouveautés africaines et nos offres exclusives directement dans votre boîte mail.</p>
+        </div>
+        
+        <!-- Formulaire d'inscription -->
+        <div class="col-lg-6">
+          <div class="input-group">
+            <input type="email" class="form-control form-control-lg" placeholder="Votre adresse email" required>
+            <button class="btn btn-warning btn-lg px-4" type="button">
+              <i class="bi bi-envelope me-2"></i>S'abonner
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- formulaire de contact -->
+  <section id="contact" class="py-5 bg-light">
+    <div class="container">
+      <!-- Titre de la section contact -->
+      <h2 class="text-center section-title fw-bold display-5">Planifiez votre Safari</h2>
+      <p class="text-center text-muted mb-5 fs-5">Nos experts Afrique sont à votre disposition pour créer votre voyage sur mesure</p>
+      
+      <div class="row g-5">
+        <!-- Colonne formulaire (8/12 de la largeur) -->
+        <div class="col-lg-8">
+          <div class="card border-0 shadow">
+            <div class="card-body p-5">
+              <h4 class="fw-bold mb-4">Parlez-nous de votre projet africain</h4>
+              
+              <!-- Formulaire de contact détaillé -->
+              <form class="row g-3">
+                <!-- Ligne 1 : Prénom et nom -->
+                <div class="col-md-6">
+                  <label class="form-label">Prénom *</label>
+                  <input type="text" class="form-control form-control-lg" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Nom *</label>
+                  <input type="text" class="form-control form-control-lg" required>
+                </div>
+                
+                <!-- Ligne 2 : Email et téléphone -->
+                <div class="col-md-6">
+                  <label class="form-label">Email *</label>
+                  <input type="email" class="form-control form-control-lg" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Téléphone</label>
+                  <input type="tel" class="form-control form-control-lg">
+                </div>
+                
+                <!-- Ligne 3 : Destination et budget -->
+                <div class="col-md-6">
+                  <label class="form-label">Destination africaine souhaitée</label>
+                  <select class="form-select form-select-lg">
+                    <option selected>Choisissez votre destination</option>
+                    <option value="marrakech">Marrakech, Maroc</option>
+                    <option value="caire">Le Caire, Égypte</option>
+                    <option value="lecap">Le Cap, Afrique du Sud</option>
+                    <option value="serengeti">Serengeti, Tanzanie</option>
+                    <option value="zanzibar">Zanzibar, Tanzanie</option>
+                    <option value="victoria">Victoria Falls, Zambie</option>
+                    <option value="madagascar">Madagascar</option>
+                    <option value="dakar">Dakar, Sénégal</option>
+                    <option value="autre">Autre destination africaine</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Budget approximatif par personne</label>
+                  <select class="form-select form-select-lg">
+                    <option selected>Sélectionnez votre budget</option>
+                    <option value="800-1500">800€ - 1500€</option>
+                    <option value="1500-2500">1500€ - 2500€</option>
+                    <option value="2500-4000">2500€ - 4000€</option>
+                    <option value="4000+">Plus de 4000€</option>
+                  </select>
+                </div>
+                
+                <!-- zone de texte pour le message -->
+                <div class="col-12">
+                  <label class="form-label">Décrivez votre projet de voyage *</label>
+                  <textarea class="form-control" rows="5" placeholder="Dites-nous quel type d'expérience vous recherchez (safari, culture, aventure, détente...), vos dates préférées, le nombre de voyageurs..." required></textarea>
+                </div>
+                
+                <!-- Case à cocher newsletter -->
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="newsletter">
+                    <label class="form-check-label" for="newsletter">
+                      Je souhaite recevoir les conseils voyage Afrique et offres spéciales
+                    </label>
+                  </div>
+                </div>
+                
+                <!-- Bouton d'envoi -->
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary btn-lg px-5">
+                    <i class="bi bi-send me-2"></i>Envoyer ma demande
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Colonne informations contact  -->
+        <div class="col-lg-4">
+          <div class="card border-0 shadow h-100">
+            <div class="card-body p-5">
+              <h4 class="fw-bold mb-4">Nos Experts Afrique</h4>
+              
+              <div class="mb-4">
+                <!-- Adresse physique -->
+                <div class="d-flex align-items-start mb-3">
+                  <i class="bi bi-geo-alt-fill text-primary fs-4 me-3"></i>
+                  <div>
+                    <strong>Bureau Spécialisé Afrique</strong>
+                    <p class="text-muted mb-0">Rue 18x13<br>Dakar, SENEGAL</p>
+                  </div>
+                </div>
+                
+                <!-- Téléphone dédié Afrique -->
+                <div class="d-flex align-items-start mb-3">
+                  <i class="bi bi-telephone-fill text-primary fs-4 me-3"></i>
+                  <div>
+                    <strong>Ligne Directe Afrique</strong>
+                    <p class="text-muted mb-0">78 730 87 06</p>
+                  </div>
+                </div>
+                
+                <!-- Email spécialisé -->
+                <div class="d-flex align-items-start mb-3">
+                  <i class="bi bi-envelope-fill text-primary fs-4 me-3"></i>
+                  <div>
+                    <strong>Email Spécialisé</strong>
+                    <p class="text-muted mb-0">mulhomabiala29@gmail.com</p>
+                  </div>
+                </div>
+                
+                <!-- heures d'ouverture -->
+                <div class="d-flex align-items-start mb-4">
+                  <i class="bi bi-clock-fill text-primary fs-4 me-3"></i>
+                  <div>
+                    <strong>Horaires Conseil Afrique</strong>
+                    <p class="text-muted mb-0">Lun - Ven: 9h - 19h<br>Sam: 9h - 17h<br>Consultations sur RDV</p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Réseaux sociaux -->
+              <div class="border-top pt-4">
+                <h5 class="fw-bold mb-3">Suivez nos Safaris</h5>
+                <div class="d-flex gap-3">
+                  <a href="#" class="btn btn-outline-primary btn-lg" title="Facebook">
+                    <i class="bi bi-facebook"></i>
+                  </a>
+                  <a href="#" class="btn btn-outline-primary btn-lg" title="Instagram">
+                    <i class="bi bi-instagram"></i>
+                  </a>
+                  <a href="#" class="btn btn-outline-primary btn-lg" title="Twitter">
+                    <i class="bi bi-twitter"></i>
+                  </a>
+                  <a href="#" class="btn btn-outline-primary btn-lg" title="YouTube">
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--partie pied de page-->
+  <footer class="bg-dark text-white py-5">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Colonne 1 : Présentation de l'agence -->
+        <div class="col-lg-4">
+          <h5 class="fw-bold mb-4">
+            <i class="bi bi-airplane text-primary me-2"></i>GOMYCODE
+          </h5>
+          <p class="text-light">Spécialistes des voyages en Afrique depuis plus de 10 ans. Nous créons des safaris et voyages culturels authentiques dans tout le continent africain.</p>
+          <!-- Icônes réseaux sociaux -->
+          <div class="d-flex gap-3 mt-4">
+            <a href="#" class="text-white fs-4" title="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-white fs-4" title="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-white fs-4" title="Twitter"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="text-white fs-4" title="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="#" class="text-white fs-4" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+        
+        <!-- Colonne 2 : Régions africaines -->
+        <div class="col-lg-2">
+          <h6 class="fw-bold mb-3">Régions Africaines</h6>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-light text-decoration-none">Afrique du Nord</a></li>
+            <li><a href="#" class="text-light text-decoration-none">Afrique de l'Est</a></li>
+            <li><a href="#" class="text-light text-decoration-none">Afrique Australe</a></li>
+            <li><a href="#" class="text-light text-decoration-none">Afrique de l'Ouest</a></li>
+            <li><a href="#" class="text-light text-decoration-none">Îles de l'Océan Indien</a></li>
+          </ul>
+        </div>
+        
+        <!-- Colonne 3 : Types de voyages africains -->
+        <div class="col-lg-2">
+          <h6 class="fw-bold mb-3">Types de Safaris</h6>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-light text-decoration-none">Safari Big Five</a></li>
+            <li><a href="#" class="text-light text-decoration-none">Safari photo</a></li>
+            <li><a href="#" class="text-light text-decoration-none">Circuits culturels</a></li>
+            <li><a href="#" class="text-light text-decoration-none">Safaris de luxe</a></li>
+            <li><a href="#" class="text-light text-decoration-none">Voyages familiaux</a></li>
+          </ul>
+        </div>
+        
+        <!-- Colonne 4 : Services spécialisés -->
+        <div class="col-lg-2">
+          <h6 class="fw-bold mb-3">Services Afrique</h6>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-light text-decoration-none">Vols vers l'Afrique</a></li>
+            <li><a href="#" class="text-light text-decoration-none">Lodges & Camps</a></li>
+            <li><a href="#" class="text-light text-decoration-none">Guides rangers</a></li>
+            <li><a href="#" class="text-light text-decoration-none">Assurance safari</a></li>
+            <li><a href="#" class="text-light text-decoration-none">Visa Afrique</a></li>
+          </ul>
+        </div>
+        
+        <!-- Colonne 5 : Support et aide -->
+        <div class="col-lg-2">
+          <h6 class="fw-bold mb-3">Support Safari</h6>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-light text-decoration-none">Guide du voyageur</a></li>
+            <li><a href="#" class="text-light text-decoration-none">Conseils santé Afrique</a></li>
+            <li><a href="#" class="text-light text-decoration-none">Que préparer?</a></li>
+            <li><a href="#" class="text-light text-decoration-none">Politique safari</a></li>
+            <li><a href="#" class="text-light text-decoration-none">Contact experts</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Ligne de séparation -->
+      <hr class="my-4 border-secondary">
+      
+      <!-- Pied de page final avec mentions légales -->
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <p class="mb-0">&copy; 2025 GOMYCODE.</p>
+        </div>
+      </div>
+      </div>
+      </footer>
+      <!-- Bootstrap JS (Popper inclus) -->
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+    </html>

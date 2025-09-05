@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <!-- Configuration de base de la page web -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurant GOMYCODE</title>
+  <link rel="icon" type="image/x-icon" href="./logo.jpg">
+  
+  <!-- Importation de Bootstrap (framework pour le design) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Script JavaScript de Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Icônes Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+  <!-- Police de caractères Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Variables CSS pour les couleurs principales */
+    :root {
+      --primary-color: #d4af37;      /* Couleur dorée principale */
+      --secondary-color: #2c1810;    /* Couleur marron foncé */
+      --accent-color: #f8f9fa;       /* Couleur gris clair */
+      --text-dark: #1a1a1a;          /* Couleur du texte sombre */
+      --gold-gradient: linear-gradient(135deg, #d4af37, #f4e68c); /* Dégradé doré */
+    }
+
+    /* Défilement fluide pour toute la page */
+    * {
+      scroll-behavior: smooth;
+    }
+
+    /* Style général du corps de la page */
+    body {
+      font-family: 'Inter', sans-serif;  /* Police principale */
+      line-height: 1.6;                  /* Espacement entre les lignes */
+    }
+
+    /* Style des titres (h1, h2, h3, etc.) */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Playfair Display', serif; /* Police élégante pour les titres */
+      font-weight: 700;                       /* Texte en gras */
+    }
+
+    /* Style de la barre de navigation */
+    .navbar {
+      background: rgba(0, 0, 0, 0.95) !important; /* Fond noir transparent */
+      backdrop-filter: blur(10px);                 /* Effet de flou arrière */
+      transition: all 0.3s ease;                   /* Transition fluide */
+      box-shadow: 0 2px 20px rgba(0,0,0,0.1);     /* Ombre subtile */
+    }
+
+    /* Style du nom du restaurant dans la navigation */
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      background: var(--gold-gradient);            /* Dégradé doré */
+      -webkit-background-clip: text;               /* Application du dégradé au texte */
+      -webkit-text-fill-color: transparent;       /* Texte transparent pour voir le dégradé */
+      background-clip: text;
+    }
+
+    /* Style des liens de navigation */
+    .nav-link {
+      font-weight: 500;                 /* Texte semi-gras */
+      text-transform: uppercase;        /* Texte en majuscules */
+      letter-spacing: 1px;              /* Espacement entre les lettres */
+      font-size: 0.9rem;               /* Taille du texte */
+      transition: all 0.3s ease;       /* Transition fluide */
+    }
+
+    /* Effet au survol des liens de navigation */
+    .nav-link:hover {
+      color: var(--primary-color) !important; /* Couleur dorée au survol */
+      transform: translateY(-2px);            /* Légère remontée */
+    }
+
+    /* Style des éléments du carrousel */
+    .carousel-item {
+      height: 600px;        /* Hauteur fixe */
+      position: relative;   /* Position relative pour les éléments enfants */
+    }
+
+    /* Style des images du carrousel */
+    .carousel-item img {
+      height: 100%;         /* Image prend toute la hauteur */
+      object-fit: cover;    /* Image redimensionnée pour couvrir l'espace */
+      filter: brightness(0.8); /* Assombrit légèrement l'image */
+    }
+
+    /* Superposition sombre sur les images du carrousel */
+    .carousel-item::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(212, 175, 55, 0.3), rgba(44, 24, 16, 0.3));
+    }
+
+    /* Position des légendes du carrousel */
+    .carousel-caption {
+      z-index: 2;     /* Au-dessus de la superposition */
+      bottom: 2rem;   /* Espace depuis le bas */
+    }
+
+    /* Section principale d'accueil (hero) */
+    .hero-section {
+      background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(44,24,16,0.8)), 
+                  url('https://www.livepepper.fr/wp-content/uploads/post/ecrire-page-a-propos-livepepper-restaurant.jpg');
+      background-size: cover;           /* Image couvre toute la section */
+      background-position: center;      /* Image centrée */
+      background-attachment: fixed;     /* Image fixe lors du défilement */
+      min-height: 100vh;               /* Hauteur minimum de 100% de l'écran */
+      position: relative;              /* Position relative pour les éléments enfants */
+    }
+
+    /* Superposition décorative sur la section héro */
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(212, 175, 55, 0.1), transparent);
+    }
+
+    /* Contenu de la section héro */
+    .hero-content {
+      position: relative; /* Au-dessus de la superposition */
+      z-index: 2;
+    }
+
+    /* Style du bouton principal personnalisé */
+    .btn-custom {
+      background: var(--gold-gradient);      /* Fond dégradé doré */
+      border: none;                          /* Pas de bordure */
+      color: var(--text-dark);              /* Texte sombre */
+      font-weight: 600;                     /* Texte semi-gras */
+      text-transform: uppercase;            /* Texte en majuscules */
+      letter-spacing: 1px;                  /* Espacement des lettres */
+      padding: 15px 30px;                   /* Espacement intérieur */
+      border-radius: 50px;                  /* Bordures arrondies */
+      transition: all 0.3s ease;           /* Transition fluide */
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3); /* Ombre dorée */
+    }
+
+    /* Effet au survol du bouton principal */
+    .btn-custom:hover {
+      transform: translateY(-3px);                        /* Remontée du bouton */
+      box-shadow: 0 12px 35px rgba(212, 175, 55, 0.4);  /* Ombre plus prononcée */
+      color: var(--text-dark);                           /* Garde la couleur du texte */
+    }
+
+    /* Style du bouton avec contour */
+    .btn-outline-custom {
+      border: 2px solid var(--primary-color); /* Bordure dorée */
+      color: var(--primary-color);            /* Texte doré */
+      background: transparent;                /* Fond transparent */
+      font-weight: 600;                       /* Texte semi-gras */
+      text-transform: uppercase;              /* Texte en majuscules */
+      letter-spacing: 1px;                    /* Espacement des lettres */
+      padding: 13px 30px;                     /* Espacement intérieur */
+      border-radius: 50px;                    /* Bordures arrondies */
+      transition: all 0.3s ease;             /* Transition fluide */
+    }
+
+    /* Effet au survol du bouton avec contour */
+    .btn-outline-custom:hover {
+      background: var(--primary-color);                  /* Fond doré au survol */
+      color: white;                                      /* Texte blanc au survol */
+      transform: translateY(-3px);                       /* Remontée du bouton */
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);  /* Ombre dorée */
+    }
+
+    /* Style des cartes (menu, témoignages) */
+    .card {
+      border: none;                                    /* Pas de bordure */
+      border-radius: 15px;                            /* Bordures arrondies */
+      overflow: hidden;                               /* Cache les éléments qui dépassent */
+      transition: all 0.4s ease;                     /* Transition fluide */
+      background: white;                              /* Fond blanc */
+      box-shadow: 0 5px 25px rgba(0,0,0,0.08);      /* Ombre subtile */
+    }
+
+    /* Effet au survol des cartes */
+    .card:hover {
+      transform: translateY(-10px);                    /* Remontée de la carte */
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);      /* Ombre plus prononcée */
+    }
+
+    /* Style des images dans les cartes */
+    .card-img-top {
+      transition: all 0.3s ease; /* Transition fluide */
+      height: 250px;              /* Hauteur fixe */
+      object-fit: cover;          /* Image redimensionnée pour couvrir l'espace */
+    }
+
+    /* Effet zoom sur les images au survol des cartes */
+    .card:hover .card-img-top {
+      transform: scale(1.1); /* Agrandissement de 10% */
+    }
+
+    /* Style des titres dans les cartes */
+    .card-title {
+      color: var(--text-dark); /* Couleur sombre */
+      font-size: 1.3rem;       /* Taille du texte */
+      margin-bottom: 0.8rem;   /* Espace en bas */
+    }
+
+    /* Style des prix */
+    .price {
+      background: var(--gold-gradient);         /* Dégradé doré */
+      -webkit-background-clip: text;            /* Application au texte */
+      -webkit-text-fill-color: transparent;    /* Texte transparent */
+      background-clip: text;                    /* Pour les autres navigateurs */
+      font-weight: 700;                        /* Texte très gras */
+      font-size: 1.2rem;                      /* Taille du texte */
+    }
+
+    /* Style des titres de section */
+    .section-title {
+      position: relative;      /* Position relative pour le soulignement */
+      display: inline-block;   /* Affichage en ligne */
+      font-size: 3rem;        /* Grande taille */
+      margin-bottom: 3rem;    /* Espace en bas */
+    }
+
+    /* Soulignement décoratif sous les titres de section */
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;                    /* Position sous le titre */
+      left: 50%;                       /* Centré horizontalement */
+      transform: translateX(-50%);      /* Ajustement du centrage */
+      width: 80px;                     /* Largeur du soulignement */
+      height: 4px;                     /* Épaisseur */
+      background: var(--gold-gradient); /* Couleur dorée */
+      border-radius: 2px;              /* Bordures légèrement arrondies */
+    }
+
+    /* Style des icônes de fonctionnalités */
+    .feature-icon {
+      width: 80px;                     /* Largeur */
+      height: 80px;                    /* Hauteur */
+      background: var(--gold-gradient); /* Fond dégradé doré */
+      border-radius: 50%;              /* Forme circulaire */
+      display: flex;                   /* Affichage flexible */
+      align-items: center;             /* Centrage vertical */
+      justify-content: center;         /* Centrage horizontal */
+      margin: 0 auto 1.5rem;          /* Centrage et espacement */
+      transition: all 0.3s ease;      /* Transition fluide */
+    }
+
+    /* Effet au survol des icônes */
+    .feature-icon:hover {
+      transform: scale(1.1) rotate(5deg); /* Agrandissement et rotation */
+    }
+
+    /* Style des icônes à l'intérieur des cercles */
+    .feature-icon i {
+      color: white;   /* Couleur blanche */
+      font-size: 2rem; /* Taille importante */
+    }
+
+    /* Style des onglets de navigation du menu */
+    .nav-pills .nav-link {
+      border-radius: 50px;        /* Bordures très arrondies */
+      padding: 12px 25px;         /* Espacement intérieur */
+      margin: 0 5px;              /* Espacement entre les onglets */
+      font-weight: 600;           /* Texte semi-gras */
+      text-transform: uppercase;  /* Texte en majuscules */
+      letter-spacing: 1px;        /* Espacement des lettres */
+      transition: all 0.3s ease; /* Transition fluide */
+    }
+
+    /* Style de l'onglet actif */
+    .nav-pills .nav-link.active {
+      background: var(--gold-gradient); /* Fond dégradé doré */
+      color: var(--text-dark);         /* Texte sombre */
+    }
+
+    /* Section des statistiques */
+    .stats-section {
+      background: var(--secondary-color); /* Fond marron foncé */
+      color: white;                       /* Texte blanc */
+      padding: 4rem 0;                   /* Espacement vertical */
+    }
+
+    /* Style des éléments de statistique */
+    .stat-item {
+      text-align: center; /* Texte centré */
+      padding: 2rem 1rem; /* Espacement intérieur */
+    }
+
+    /* Style des nombres dans les statistiques */
+    .stat-number {
+      font-size: 3rem;                          /* Grande taille */
+      font-weight: 700;                         /* Texte très gras */
+      background: var(--gold-gradient);         /* Dégradé doré */
+      -webkit-background-clip: text;            /* Application au texte */
+      -webkit-text-fill-color: transparent;    /* Texte transparent */
+      background-clip: text;                    /* Pour les autres navigateurs */
+      display: block;                           /* Affichage en bloc */
+    }
+
+    /* Style des cartes de témoignages */
+    .testimonial-card {
+      background: white;                          /* Fond blanc */
+      border-radius: 20px;                      /* Bordures très arrondies */
+      padding: 2rem;                            /* Espacement intérieur */
+      margin: 1rem;                             /* Espacement extérieur */
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Ombre subtile */
+      position: relative;                       /* Position relative pour les guillemets */
+    }
+
+    /* Guillemets décoratifs sur les témoignages */
+    .testimonial-card::before {
+      content: '"';                      /* Guillemet */
+      font-size: 4rem;                  /* Grande taille */
+      color: var(--primary-color);      /* Couleur dorée */
+      position: absolute;               /* Position absolue */
+      top: -10px;                       /* Position en haut */
+      left: 20px;                       /* Position à gauche */
+      font-family: 'Playfair Display', serif; /* Police élégante */
+    }
+
+    /* Style du formulaire de contact */
+    .contact-form {
+      background: white;                        /* Fond blanc */
+      border-radius: 20px;                     /* Bordures arrondies */
+      padding: 3rem;                           /* Espacement intérieur généreux */
+      box-shadow: 0 15px 50px rgba(0,0,0,0.1); /* Ombre prononcée */
+    }
+
+    /* Style des champs de saisie */
+    .form-control, .form-select {
+      border-radius: 10px;              /* Bordures arrondies */
+      padding: 12px 15px;               /* Espacement intérieur */
+      border: 2px solid #e9ecef;       /* Bordure grise */
+      transition: all 0.3s ease;       /* Transition fluide */
+    }
+
+    /* Style des champs de saisie quand ils sont sélectionnés */
+    .form-control:focus, .form-select:focus {
+      border-color: var(--primary-color);                     /* Bordure dorée */
+      box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25);    /* Ombre dorée */
+    }
+
+    /* Style du pied de page */
+    .footer {
+      background: var(--secondary-color); /* Fond marron foncé */
+      color: white;                       /* Texte blanc */
+    }
+
+    /* Style des liens sociaux */
+    .social-link {
+      display: inline-flex;           /* Affichage flexible en ligne */
+      align-items: center;            /* Centrage vertical */
+      justify-content: center;        /* Centrage horizontal */
+      width: 50px;                    /* Largeur */
+      height: 50px;                   /* Hauteur */
+      background: var(--primary-color); /* Fond doré */
+      color: white;                   /* Icône blanche */
+      border-radius: 50%;             /* Forme circulaire */
+      transition: all 0.3s ease;     /* Transition fluide */
+      text-decoration: none;          /* Pas de soulignement */
+    }
+
+    /* Effet au survol des liens sociaux */
+    .social-link:hover {
+      background: white;                   /* Fond blanc au survol */
+      color: var(--primary-color);        /* Icône dorée au survol */
+      transform: translateY(-3px);        /* Remontée */
+    }
+
+    /* Bouton de remontée en haut de page */
+    .scroll-top {
+      position: fixed;                     /* Position fixe sur l'écran */
+      bottom: 30px;                        /* Distance du bas */
+      right: 30px;                         /* Distance de la droite */
+      z-index: 1000;                      /* Au-dessus de tout */
+      width: 60px;                        /* Largeur */
+      height: 60px;                       /* Hauteur */
+      background: var(--gold-gradient);   /* Fond dégradé doré */
+      border: none;                       /* Pas de bordure */
+      border-radius: 50%;                 /* Forme circulaire */
+      color: white;                       /* Icône blanche */
+      font-size: 1.5rem;                 /* Taille de l'icône */
+      cursor: pointer;                    /* Curseur pointer */
+      transition: all 0.3s ease;         /* Transition fluide */
+      opacity: 0;                         /* Invisible par défaut */
+      visibility: hidden;                 /* Caché par défaut */
+    }
+
+    /* Bouton visible quand la classe 'visible' est ajoutée */
+    .scroll-top.visible {
+      opacity: 1;        /* Visible */
+      visibility: visible; /* Affiché */
+    }
+
+    /* Effet au survol du bouton de remontée */
+    .scroll-top:hover {
+      transform: translateY(-5px);                       /* Remontée */
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4); /* Ombre dorée */
+    }
+
+    /* Animation d'apparition progressive */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;                /* Invisible au début */
+        transform: translateY(30px); /* En bas au début */
+      }
+      to {
+        opacity: 1;               /* Visible à la fin */
+        transform: translateY(0); /* Position normale à la fin */
+      }
+    }
+
+    /* Classe pour appliquer l'animation */
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease-out; /* Durée et type d'animation */
+    }
+ 
+  </style>
+</head>
+
+<body>
+
+  <!-- barre de navigation -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <!-- Logo et nom du restaurant -->
+      <a class="navbar-brand fw-bold" href="#">
+      Restaurant GOMYCODE
+      </a>
+      <!-- Bouton pour menu mobile -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <!-- Menu de navigation -->
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link text-white" href="#accueil">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="#carousel">Galerie</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="#menu">Menu</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="#about">À propos</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= SECTION D'ACCUEIL PRINCIPALE ================= -->
+  <section id="accueil" class="hero-section d-flex align-items-center text-white text-center">
+    <div class="container hero-content">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <!-- Titre principal du site -->
+          <h1 class="display-2 fw-bold mb-4 fade-in-up">Bienvenue chez Restaurant GOMYCODE</h1>
+          <!-- Description du restaurant -->
+          <p class="lead mb-5 fs-4 fade-in-up" style="animation-delay: 0.2s;">Découvrez une cuisine raffinée dans un cadre chaleureux. Nos chefs passionnés vous préparent des plats d'exception avec des ingrédients frais et de qualité.</p>
+          <!-- Boutons d'action -->
+          <div class="fade-in-up" style="animation-delay: 0.4s;">
+            <a href="#menu" class="btn btn-custom btn-lg me-3">
+              <i class="bi bi-book me-2"></i>Voir le Menu
+            </a>
+            <a href="#contact" class="btn btn-outline-custom btn-lg">
+              <i class="bi bi-telephone me-2"></i>Réserver
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GALERIE PHOTOS (CARROUSEL) ================= -->
+  <section id="carousel" class="py-5 bg-pattern">
+    <div class="container">
+      <!-- Titre de la section -->
+      <h2 class="text-center section-title">Découvrez notre univers</h2>
+      
+      <!-- Carrousel Bootstrap -->
+      <div id="restaurantCarousel" class="carousel slide" data-bs-ride="carousel">
+        <!-- Indicateurs de navigation du carrousel -->
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#restaurantCarousel" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#restaurantCarousel" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#restaurantCarousel" data-bs-slide-to="2"></button>
+          <button type="button" data-bs-target="#restaurantCarousel" data-bs-slide-to="3"></button>
+        </div>
+        
+        <!-- Images du carrousel -->
+        <div class="carousel-inner rounded-4 shadow-lg overflow-hidden">
+          <!-- Première image - Intérieur du restaurant -->
+          <div class="carousel-item active">
+            <img src="https://offloadmedia.feverup.com/lyonsecret.com/wp-content/uploads/2022/09/23134852/Template-article-2025-01-23T134800.260-1024x576.jpg" class="d-block w-100" alt="Intérieur du restaurant">
+            <div class="carousel-caption glass-effect rounded-4 p-4">
+              <h5 class="fs-3 mb-3">Un cadre élégant</h5>
+              <p class="fs-5">Profitez d'une ambiance chaleureuse et raffinée</p>
+            </div>
+          </div>
+          <!-- Deuxième image - Chef en cuisine -->
+          <div class="carousel-item">
+            <img src="https://www.cordonbleu.edu/Files/MediaFile/54120.jpg" class="d-block w-100" alt="Chef en cuisine">
+            <div class="carousel-caption glass-effect rounded-4 p-4">
+              <h5 class="fs-3 mb-3">Nos chefs experts</h5>
+              <p class="fs-5">Une équipe passionnée qui sublime chaque plat</p>
+            </div>
+          </div>
+          <!-- Troisième image - Plats gastronomiques -->
+          <div class="carousel-item">
+            <img src="https://thumbs.dreamstime.com/b/grande-cuisine-de-luxe-de-restaurant-2318544.jpg" class="d-block w-100" alt="Plats gastronomiques">
+            <div class="carousel-caption glass-effect rounded-4 p-4">
+              <h5 class="fs-3 mb-3">Cuisine raffinée</h5>
+              <p class="fs-5">Des créations culinaires qui éveilleront vos papilles</p>
+            </div>
+          </div>
+          <!-- Quatrième image - Terrasse du restaurant -->
+          <div class="carousel-item">
+            <img src="https://poitoux.fr/wp-content/uploads/2022/02/outdoor-chairs-and-lounge-chairs-Fast-e1645544705166.jpg" class="d-block w-100" alt="Terrasse du restaurant">
+            <div class="carousel-caption glass-effect rounded-4 p-4">
+              <h5 class="fs-3 mb-3">Terrasse accueillante</h5>
+              <p class="fs-5">Dégustez vos repas dans un cadre verdoyant</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Boutons de navigation du carrousel -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#restaurantCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+          <span class="visually-hidden">Précédent</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#restaurantCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+          <span class="visually-hidden">Suivant</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- partie des spécialitées -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="row text-center">
+        <!-- Première spécialité : Qualité Premium -->
+        <div class="col-lg-4 mb-4">
+          <div class="p-4">
+            <div class="feature-icon">
+              <i class="bi bi-award"></i>
+            </div>
+            <h4 class="mb-3">Qualité Premium</h4>
+            <p class="fs-5 text-muted">Ingrédients sélectionnés avec soin pour une expérience gustative exceptionnelle</p>
+          </div>
+        </div>
+        <!-- Deuxième spécialité : Service Excellence -->
+        <div class="col-lg-4 mb-4">
+          <div class="p-4">
+            <div class="feature-icon">
+              <i class="bi bi-people"></i>
+            </div>
+            <h4 class="mb-3">Service Excellence</h4>
+            <p class="fs-5 text-muted">Une équipe professionnelle à votre service pour un moment inoubliable</p>
+          </div>
+        </div>
+        <!-- Troisième spécialité : Passion Culinaire -->
+        <div class="col-lg-4 mb-4">
+          <div class="p-4">
+            <div class="feature-icon">
+              <i class="bi bi-heart"></i>
+            </div>
+            <h4 class="mb-3">Passion Culinaire</h4>
+            <p class="fs-5 text-muted">Chaque plat est préparé avec amour et créativité par nos chefs</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- partie du menu -->
+  <section id="menu" class="py-5 bg-pattern">
+    <div class="container">
+      <!-- Titre de la section menu -->
+      <h2 class="text-center">Notre Menu</h2>
+      
+      <!-- Navigation par onglets pour les catégories du menu -->
+      <ul class="nav nav-pills justify-content-center mb-5" id="menuTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="entrees-tab" data-bs-toggle="pill" data-bs-target="#entrees" type="button">Entrées</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="plats-tab" data-bs-toggle="pill" data-bs-target="#plats" type="button">Plats Principaux</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="desserts-tab" data-bs-toggle="pill" data-bs-target="#desserts" type="button">Desserts</button>
+        </li>
+      </ul>
+      
+      <!-- Contenu des onglets du menu -->
+      <div class="tab-content" id="menuTabsContent">
+        <!-- Onglet des entrées -->
+        <div class="tab-pane fade show active" id="entrees">
+          <div class="row g-4">
+            <!-- Première entrée : Salade César -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card h-100">
+                <img src="https://images.ctfassets.net/1p5r6txvlxu4/5BoMaZHe0FFFqrZjUEhRih/ea104cc4f7442fa88e049e7cc0b48711/AdobeStock_157570276-2.jpeg?w=768&h=541&fm=webp&q=100&fit=fill&f=center" class="card-img-top" alt="Salade César">
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">Salade César</h5>
+                  <p class="card-text flex-grow-1">Salade romaine, poulet grillé, parmesan, croûtons, sauce César maison</p>
+                  <!-- Prix et bouton de commande -->
+                  <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="price">4 000 FCFA</span>
+                    <button class="btn btn-sm btn-outline-warning">Commander</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Deuxième entrée : Velouté du Chef -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card h-100">
+                <img src="https://img.cuisineaz.com/660x495/2023/04/11/i192603-veloute-de-legumes.jpg" class="card-img-top" alt="Velouté">
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">Velouté du Chef</h5>
+                  <p class="card-text flex-grow-1">Velouté de légumes de saison avec croutons dorés et huile d'olive</p>
+                  <!-- Prix et bouton de commande -->
+                  <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="price">3 500 FCFA</span>
+                    <button class="btn btn-sm btn-outline-warning">Commander</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Troisième entrée : Bruschetta Italienne -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card h-100">
+                <img src="https://images.ctfassets.net/1p5r6txvlxu4/5BoMaZHe0FFFqrZjUEhRih/ea104cc4f7442fa88e049e7cc0b48711/AdobeStock_157570276-2.jpeg?w=768&h=541&fm=webp&q=100&fit=fill&f=center" class="card-img-top" alt="Bruschetta">
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">Bruschetta Italienne</h5>
+                  <p class="card-text flex-grow-1">Pain grillé, tomates fraîches, basilic, mozzarella di bufala</p>
+                  <!-- Prix et bouton de commande -->
+                  <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="price">3 000 FCFA</span>
+                    <button class="btn btn-sm btn-outline-warning">Commander</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Onglet des plats principaux -->
+        <div class="tab-pane fade" id="plats">
+          <div class="row g-4">
+            <!-- Premier plat : Pizza Margherita -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card h-100">
+                <img src="https://images.ctfassets.net/1p5r6txvlxu4/5BoMaZHe0FFFqrZjUEhRih/ea104cc4f7442fa88e049e7cc0b48711/AdobeStock_157570276-2.jpeg?w=768&h=541&fm=webp&q=100&fit=fill&f=center" class="card-img-top" alt="Pizza">
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">Pizza Margherita</h5>
+                  <p class="card-text flex-grow-1">Pâte artisanale, sauce tomate, mozzarella di bufala, basilic frais</p>
+                  <!-- Prix et bouton de commande -->
+                  <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="price">5 000 FCFA</span>
+                    <button class="btn btn-sm btn-outline-warning">Commander</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Deuxième plat : Pâtes Carbonara -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card h-100">
+                <img src="https://img.cuisineaz.com/660x495/2023/04/11/i192603-veloute-de-legumes.jpg" class="card-img-top" alt="Pâtes">
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">Pâtes Carbonara</h5>
+                  <p class="card-text flex-grow-1">Spaghettis, lardons, parmesan, œufs, crème fraîche, poivre noir</p>
+                  <!-- Prix et bouton de commande -->
+                  <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="price">6 500 FCFA</span>
+                    <button class="btn btn-sm btn-outline-warning">Commander</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Troisième plat : Entrecôte Grillée -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card h-100">
+                <img src="https://img.cuisineaz.com/660x495/2023/04/11/i192603-veloute-de-legumes.jpg" class="card-img-top" alt="Steak">
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">Entrecôte Grillée</h5>
+                  <p class="card-text flex-grow-1">Entrecôte de bœuf, frites maison, salade verte, sauce au choix</p>
+                  <!-- Prix et bouton de commande -->
+                  <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="price">8 500 FCFA</span>
+                    <button class="btn btn-sm btn-outline-warning">Commander</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Onglet des desserts -->
+        <div class="tab-pane fade" id="desserts">
+          <div class="row g-4">
+            <!-- Premier dessert : Tiramisu Maison -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card h-100">
+                <img src="https://images.ctfassets.net/1p5r6txvlxu4/5BoMaZHe0FFFqrZjUEhRih/ea104cc4f7442fa88e049e7cc0b48711/AdobeStock_157570276-2.jpeg?w=768&h=541&fm=webp&q=100&fit=fill&f=center" class="card-img-top" alt="Tiramisu">
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">Tiramisu Maison</h5>
+                  <p class="card-text flex-grow-1">Mascarpone, café, cacao, biscuits à la cuillère, amaretto</p>
+                  <!-- Prix et bouton de commande -->
+                  <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="price">2 500 FCFA</span>
+                    <button class="btn btn-sm btn-outline-warning">Commander</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Deuxième dessert : Mousse au Chocolat -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card h-100">
+                <img src="https://images.ctfassets.net/1p5r6txvlxu4/5BoMaZHe0FFFqrZjUEhRih/ea104cc4f7442fa88e049e7cc0b48711/AdobeStock_157570276-2.jpeg?w=768&h=541&fm=webp&q=100&fit=fill&f=center" class="card-img-top" alt="Mousse">
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">Mousse au Chocolat</h5>
+                  <p class="card-text flex-grow-1">Mousse onctueuse au chocolat noir 70%, chantilly, copeaux</p>
+                  <!-- Prix et bouton de commande -->
+                  <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="price">2 000 FCFA</span>
+                    <button class="btn btn-sm btn-outline-warning">Commander</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Troisième dessert : Tarte aux Fruits -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card h-100">
+                <img src="https://img.cuisineaz.com/660x495/2023/04/11/i192603-veloute-de-legumes.jpg" class="card-img-top" alt="Tarte">
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">Tarte aux Fruits</h5>
+                  <p class="card-text flex-grow-1">Pâte sablée, crème pâtissière, fruits de saison, glaçage miroir</p>
+                  <!-- Prix et bouton de commande -->
+                  <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="price">2 200 FCFA</span>
+                    <button class="btn btn-sm btn-outline-warning">Commander</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- la partie des statistiques-->
+  <section class="stats-section">
+    <div class="container">
+      <div class="row text-center">
+        <!-- Première statistique : Années d'expérience -->
+        <div class="col-lg-3 col-md-6 mb-4">
+          <div class="stat-item">
+            <span class="stat-number">5+</span>
+            <p class="fs-5 mb-0">Années d'expérience</p>
+          </div>
+        </div>
+        <!-- Deuxième statistique : Clients satisfaits -->
+        <div class="col-lg-3 col-md-6 mb-4">
+          <div class="stat-item">
+            <span class="stat-number">200+</span>
+            <p class="fs-5 mb-0">Clients satisfaits</p>
+          </div>
+        </div>
+        <!-- Troisième statistique : Plats au menu -->
+        <div class="col-lg-3 col-md-6 mb-4">
+          <div class="stat-item">
+            <span class="stat-number">50+</span>
+            <p class="fs-5 mb-0">Plats au menu</p>
+          </div>
+        </div>
+        <!-- Quatrième statistique : Service client -->
+        <div class="col-lg-3 col-md-6 mb-4">
+          <div class="stat-item">
+            <span class="stat-number">24/7</span>
+            <p class="fs-5 mb-0">Service client</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- la partie A propos-->
+  <section id="about" class="py-5 bg-light">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Image du restaurant -->
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <div class="position-relative">
+            <img src="https://www.livepepper.fr/wp-content/uploads/post/ecrire-page-a-propos-livepepper-restaurant.jpg" class="img-fluid rounded-4 shadow-lg" alt="Restaurant">
+            <!-- Superposition sombre sur l'image -->
+            <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-4"></div>
+          </div>
+        </div>
+        <!-- Texte de présentation -->
+        <div class="col-lg-6">
+          <h2 class="section-title mb-4">À propos de nous</h2>
+          <p class="lead mb-4 fs-5">
+            Depuis plus de 10 ans, Restaurant Délicieux est devenu une référence gastronomique incontournable dans la région de Dakar.
+          </p>
+          <p class="mb-4 fs-5">
+            Notre restaurant est un lieu chaleureux où la passion de la cuisine rencontre l'art de l'hospitalité.
+            Nous utilisons des ingrédients frais et locaux pour offrir une expérience unique à chaque visite.
+            Notre équipe de chefs expérimentés crée des plats innovants tout en respectant les traditions culinaires.
+          </p>
+          <p class="mb-4 fs-5">
+            Chaque plat raconte une histoire, chaque service est une expérience mémorable. 
+            Nous nous engageons à vous offrir bien plus qu'un simple repas : un véritable voyage culinaire.
+          </p>
+          <!-- Bouton vers le menu -->
+          <a href="#menu" class="btn btn-custom">
+            <i class="bi bi-arrow-right me-2"></i>Découvrir notre menu
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- la partie témoignage des clients-->
+  <section class="py-5 bg-pattern">
+    <div class="container">
+      <!-- Titre de la section témoignages -->
+      <h2 class="text-center section-title mb-5">Ce que disent nos clients</h2>
+      <div class="row">
+        <!-- Premier témoignage -->
+        <div class="col-lg-4 mb-4">
+          <div class="testimonial-card">
+            <p class="mb-4 fs-5">"Une expérience culinaire exceptionnelle ! Les plats sont délicieux et le service impeccable. Je recommande vivement ce restaurant à tous les amateurs de bonne cuisine."</p>
+            <!-- Informations du client -->
+            <div class="d-flex align-items-center">
+              <div class="flex-shrink-0">
+                <!-- Avatar du client -->
+                <div class="rounded-circle bg-warning d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                  <i class="bi bi-person text-white fs-4"></i>
+                </div>
+              </div>
+              <div class="flex-grow-1 ms-3">
+                <h6 class="mb-0">Marie Diop</h6>
+                <small class="text-muted">Cliente fidèle</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Deuxième témoignage -->
+        <div class="col-lg-4 mb-4">
+          <div class="testimonial-card">
+            <p class="mb-4 fs-5">"L'ambiance est parfaite pour un dîner romantique. La qualité des plats et l'attention du personnel ont rendu notre soirée inoubliable."</p>
+            <!-- Informations du client -->
+            <div class="d-flex align-items-center">
+              <div class="flex-shrink-0">
+                <!-- Avatar du client -->
+                <div class="rounded-circle bg-warning d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                  <i class="bi bi-person text-white fs-4"></i>
+                </div>
+              </div>
+              <div class="flex-grow-1 ms-3">
+                <h6 class="mb-0">Amadou Fall</h6>
+                <small class="text-muted">Client régulier</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Troisième témoignage -->
+        <div class="col-lg-4 mb-4">
+          <div class="testimonial-card">
+            <p class="mb-4 fs-5">"Des saveurs authentiques dans un cadre élégant. C'est notre restaurant préféré pour les occasions spéciales. Bravo à toute l'équipe !"</p>
+            <!-- Informations du client -->
+            <div class="d-flex align-items-center">
+              <div class="flex-shrink-0">
+                <!-- Avatar du client -->
+                <div class="rounded-circle bg-warning d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                  <i class="bi bi-person text-white fs-4"></i>
+                </div>
+              </div>
+              <div class="flex-grow-1 ms-3">
+                <h6 class="mb-0">Fatou Sall</h6>
+                <small class="text-muted">Amatrice de gastronomie</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- la partie horaire et informations-->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="row">
+        <!-- Horaires d'ouverture -->
+        <div class="col-lg-4 mb-4">
+          <div class="text-center p-4 h-100">
+            <div class="feature-icon">
+              <i class="bi bi-clock"></i>
+            </div>
+            <h4 class="mb-3">Horaires d'ouverture</h4>
+            <p class="mb-2 fs-5"><strong>Lundi - Vendredi:</strong> 11h00 - 23h00</p>
+            <p class="mb-2 fs-5"><strong>Samedi - Dimanche:</strong> 10h00 - 00h00</p>
+          </div>
+        </div>
+        <!-- Adresse du restaurant -->
+        <div class="col-lg-4 mb-4">
+          <div class="text-center p-4 h-100">
+            <div class="feature-icon">
+              <i class="bi bi-geo-alt"></i>
+            </div>
+            <h4 class="mb-3">Notre Adresse</h4>
+            <p class="mb-2 fs-5">Médina Rue13x18, Dakar</p>
+            <p class="mb-2 fs-5">Dakar, Sénégal</p>
+            <p class="text-muted">Parking gratuit disponible</p>
+          </div>
+        </div>
+        <!-- Informations de contact -->
+        <div class="col-lg-4 mb-4">
+          <div class="text-center p-4 h-100">
+            <div class="feature-icon">
+              <i class="bi bi-telephone"></i>
+            </div>
+            <h4 class="mb-3">Contact</h4>
+            <p class="mb-2 fs-5"><strong>Téléphone:</strong>78 730 87 06</p>
+            <p class="mb-2 fs-5"><strong>Email:</strong>mulhomabiala29@gmail.com</p>
+            <p class="text-muted">Réservations recommandées</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- la partie de contact et réservation -->
+  <section id="contact" class="py-5" style="background: linear-gradient(135deg, var(--secondary-color), #1a0f08);">
+    <div class="container">
+      <!-- Titre de la section contact -->
+      <h2 class="text-center section-title text-white mb-5">Réservez votre table</h2>
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <!-- Formulaire de réservation -->
+          <div class="contact-form">
+            <form class="row g-4">
+              <!-- Champ nom complet -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Nom complet</label>
+                <input type="text" class="form-control" placeholder="Votre nom complet" required>
+              </div>
+              <!-- Champ téléphone -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Téléphone</label>
+                <input type="tel" class="form-control" placeholder="Votre numéro de téléphone" required>
+              </div>
+              <!-- Champ email -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Email</label>
+                <input type="email" class="form-control" placeholder="votre@email.com" required>
+              </div>
+              <!-- Menu déroulant nombre de personnes -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Nombre de personnes</label>
+                <select class="form-select" required>
+                  <option value="">Choisissez...</option>
+                  <option value="1">1 personne</option>
+                  <option value="2">2 personnes</option>
+                  <option value="3">3 personnes</option>
+                  <option value="4">4 personnes</option>
+                  <option value="5+">5+ personnes</option>
+                </select>
+              </div>
+              <!-- Champ date de réservation -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Date souhaitée</label>
+                <input type="date" class="form-control" required>
+              </div>
+              <!-- Champ heure de réservation -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Heure souhaitée</label>
+                <input type="time" class="form-control" required>
+              </div>
+              <!-- Zone de texte pour message optionnel -->
+              <div class="col-12">
+                <label class="form-label fw-semibold">Message (optionnel)</label>
+                <textarea class="form-control" rows="4" placeholder="Demandes spéciales, allergies, occasion particulière..."></textarea>
+              </div>
+              <!-- Bouton de soumission du formulaire -->
+              <div class="col-12 text-center">
+                <button type="submit" class="btn btn-custom btn-lg px-5">
+                  <i class="bi bi-calendar-check me-2"></i>Réserver maintenant
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--pied de page-->
+  <footer class="footer py-5">
+    <div class="container">
+      <div class="row">
+        <!-- Informations sur le restaurant -->
+        <div class="col-lg-4 mb-4">
+          <h5 class="mb-4">
+            <i class="bi bi-gem me-2 text-warning"></i>Restaurant Délicieux
+          </h5>
+          <p class="fs-5 mb-4">Une expérience culinaire unique dans un cadre chaleureux et raffiné au cœur de Dakar.</p>
+          <!-- Liens vers les réseaux sociaux -->
+          <div class="d-flex gap-3">
+            <a href="#" class="social-link">
+              <i class="bi bi-facebook"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i class="bi bi-instagram"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i class="bi bi-twitter"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i class="bi bi-linkedin"></i>
+            </a>
+          </div>
+        </div>
+        <!-- Liens de navigation rapide -->
+        <div class="col-lg-4 mb-4">
+          <h5 class="mb-4">Liens Rapides</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#accueil" class="text-white-50 text-decoration-none fs-5 hover-link">Accueil</a></li>
+            <li class="mb-2"><a href="#menu" class="text-white-50 text-decoration-none fs-5 hover-link">Menu</a></li>
+            <li class="mb-2"><a href="#about" class="text-white-50 text-decoration-none fs-5 hover-link">À propos</a></li>
+            <li class="mb-2"><a href="#contact" class="text-white-50 text-decoration-none fs-5 hover-link">Réservations</a></li>
+          </ul>
+        </div>
+        <!-- Informations de contact -->
+        <div class="col-lg-4 mb-4">
+          <h5 class="mb-4">Contact Info</h5>
+          <!-- Adresse -->
+          <div class="mb-3">
+            <i class="bi bi-geo-alt text-warning me-2"></i>
+            <span class="fs-5">Médina Rue13x18, Dakar</span>
+          </div>
+          <!-- Téléphone -->
+          <div class="mb-3">
+            <i class="bi bi-telephone text-warning me-2"></i>
+            <span class="fs-5">78 730 87 06</span>
+          </div>
+          <!-- Email -->
+          <div class="mb-3">
+            <i class="bi bi-envelope text-warning me-2"></i>
+            <span class="fs-5">mulhomabiala29@gmail.com</span>
+          </div>
+        </div>
+      </div>
+      <!-- Ligne de séparation -->
+      <hr class="my-4 border-secondary">
+      <!-- Copyright et crédits -->
+      <div class="text-center">
+        <p class="mb-0 fs-5">&copy; 2025 Restaurant GOMYCODE.| Créé avec par Mulho-MABIALA</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
